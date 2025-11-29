@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unahur Tic 5 — Información e Inscripciones</title>
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS nativo -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header class="bg-dark text-white">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <div class="d-flex align-items-center">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=120&auto=format&fit=crop&ixlib=rb-4.0.3&s=5e5a2ec44e0f4b1937b01b2d0f478f1f" alt="logo Unahur Tic" class="me-3 rounded logo-small">
+        <div>
+          <h1 class="h5 mb-0">Unahur Tic 5</h1>
+          <small class="text-muted">Encuentro de tecnología, educación y comunidad</small>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-link d-inline text-white" href="index.html">Inicio</a>
+        <a class="nav-link d-inline text-white" href="#programa">Programa</a>
+        <a class="nav-link d-inline text-white" href="#galeria">Galería</a>
+        <a class="nav-link d-inline text-white" href="alumno.html">Área alumno</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / PRESENTACIÓN -->
+  <main>
+    <section class="hero-section text-center text-light d-flex align-items-center">
+      <div class="container">
+        <h2 class="display-5">Unahur Tic 5 — Innovación, aprendizaje y comunidad</h2>
+        <p class="lead">Un día de charlas, talleres y espacios para aprender y conectar — destinado a estudiantes y docentes.</p>
+        <a href="#programa" class="btn btn-primary btn-lg">Ver programa</a>
+      </div>
+    </section>
+
+    <!-- INFORMACIÓN / MISION -->
+    <section class="container section">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <h3>Sobre el evento</h3>
+          <p>Unahur Tic 5 reúne a especialistas y docentes para ofrecer charlas y talleres prácticos sobre desarrollo, educación digital, accesibilidad y proyectos comunitarios. El objetivo es acercar herramientas concretas para que los estudiantes apliquen en trabajos y experiencias educativas.</p>
+
+          <h5>Qué vas a encontrar</h5>
+          <ul>
+            <li>Charlas magistrales a cargo de docentes y profesionales.</li>
+            <li>Talleres prácticos (plazas limitadas).</li>
+            <li>Espacio de networking y feria de proyectos estudiantiles.</li>
+            <li>Becas y certificados de asistencia.</li>
+          </ul>
+        </div>
+
+        <aside class="col-lg-5">
+          <div class="card mb-3">
+            <div class="card-body">
+              <h6>Datos clave</h6>
+              <p class="mb-1"><strong>Fecha:</strong> 12 de marzo de 2026</p>
+              <p class="mb-1"><strong>Lugar:</strong> Sede Central - Universidad Nacional de Hurlingham</p>
+              <p class="mb-1"><strong>Horario:</strong> 9:00 — 18:00</p>
+              <p class="mb-0"><strong>Contacto:</strong> unahurtic@unahur.edu.ar</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h6>Zona de login</h6>
+              <form id="loginSmall" class="login-small">
+                <input class="form-control mb-2" id="suser" type="text" placeholder="Usuario">
+                <input class="form-control mb-2" id="spass" type="password" placeholder="Clave">
+                <div class="d-flex gap-2">
+                  <button id="loginBtnSmall" class="btn btn-primary btn-sm">Ingresar</button>
+                  <a class="btn btn-outline-secondary btn-sm" href="alumno.html">Ir al área alumno</a>
+                </div>
+                <p id="loginSmallMsg" class="text-danger small mt-2 mb-0" style="display:none"></p>
+              </form>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIDEO Y AUDIO -->
+    <section class="container section">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <h3>Spot del evento</h3>
+          <!-- Video de YouTube embebido -->
+          <div class="ratio ratio-16x9 mb-3">
+            <iframe src="https://www.youtube.com/embed/5qap5aO4i9A" title="Promo Unahur Tic" allowfullscreen></iframe>
+          </div>
+
+          <h5>Audio informativo</h5>
+          <audio controls>
+            <!-- Ejemplo de audio público (solo para demo) -->
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Tu navegador no soporta audio.
+          </audio>
+        </div>
+
+        <div class="col-lg-5">
+          <h5>Inscripción rápida</h5>
+          <p>Si sos alumno, podés ingresar con tu usuario para reservar cupo en talleres.</p>
+          <p class="small text-muted">Usuarios de prueba: <strong>carla / 123</strong> y <strong>diego / 456</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMA / TABLA -->
+    <section id="programa" class="container section">
+      <h3>Programa</h3>
+      <p>Lista de charlas y talleres disponibles. En <em>alumno.html</em> podés inscribirte.</p>
+
+      <div class="table-responsive">
+        <table class="table table-striped table-dark">
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>Hora</th>
+              <th>Actividad</th>
+              <th>Responsable</th>
+              <th>Modalidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12/03/2026</td>
+              <td>09:30 - 11:00</td>
+              <td>Herramientas de autor para educación</td>
+              <td>Prof. Mariana López</td>
+              <td>Charla</td>
+            </tr>
+            <tr>
+              <td>12/03/2026</td>
+              <td>11:15 - 13:00</td>
+              <td>Taller práctico: Creación de microcontenidos</td>
+              <td>Equipo TIC - UNAHUR</td>
+              <td>Taller (20 cupos)</td>
+            </tr>
+            <tr>
+              <td>12/03/2026</td>
+              <td>14:00 - 15:30</td>
+              <td>Accesibilidad en proyectos web</td>
+              <td>Ing. Santiago Pérez</td>
+              <td>Charla</td>
+            </tr>
+            <tr>
+              <td>12/03/2026</td>
+              <td>15:45 - 17:30</td>
+              <td>Laboratorio práctico: Automatizaciones con scripts</td>
+              <td>Profs. A. Ruiz y M. Gómez</td>
+              <td>Taller (15 cupos)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GALERÍA IMÁGENES (GRID RESPONSIVE) -->
+    <section id="galeria" class="container section">
+      <h3>Galería</h3>
+      <p>Momentos de ediciones anteriores y actividades docentes-estudiantiles.</p>
+
+      <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-3">
+          <img src="https://images.unsplash.com/photo-1584697964152-3b4f4b1b5a2b?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b7f72b3a0cfa8b3f4cda6fe9f3b4f87" alt="Galería 1" class="img-fluid rounded">
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b2d3b6fe6b7f5d1b9d3b1a2f1c3b4d5" alt="Galería 2" class="img-fluid rounded">
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img src="https://images.unsplash.com/photo-1588702547923-7093a6c3ba33?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=4c6a6d9f7a1a2c3a5e4b3c2d1f2e1a2b" alt="Galería 3" class="img-fluid rounded">
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d" alt="Galería 4" class="img-fluid rounded">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white mt-5">
+    <div class="container p-4">
+      <div class="row">
+        <div class="col-md-8">
+          <p class="mb-0">Unahur Tic 5 — Organización: Secretaría de Extensión y Vinculación. Trabajo práctico — Alumno: Matías Romero</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <small>Contacto: unahurtic@unahur.edu.ar</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap + JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS local para login pequeño y redirección (index) -->
+  <script>
+    (function(){
+      const valid = { carla: '123', diego: '456' };
+
+      // pequeño login en la tarjeta lateral
+      document.getElementById('loginBtnSmall').addEventListener('click', function(e){
+        e.preventDefault();
+        const u = document.getElementById('suser').value.trim();
+        const p = document.getElementById('spass').value.trim();
+        const msgEl = document.getElementById('loginSmallMsg');
+        if(valid[u] && valid[u] === p){
+          // redirigir pasando usuario como parámetro
+          window.location.href = 'alumno.html?user=' + encodeURIComponent(u);
+        } else {
+          msgEl.style.display = 'block';
+          msgEl.textContent = 'Usuario incorrecto';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

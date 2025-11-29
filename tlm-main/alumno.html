@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Área Alumno — Unahur Tic 5</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS nativo -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- header igual que index -->
+  <header class="bg-dark text-white">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <div class="d-flex align-items-center">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=120&auto=format&fit=crop&ixlib=rb-4.0.3&s=5e5a2ec44e0f4b1937b01b2d0f478f1f" alt="logo Unahur Tic" class="me-3 rounded logo-small">
+        <div>
+          <h1 class="h5 mb-0">Unahur Tic 5</h1>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-link d-inline text-white" href="index.html">Inicio</a>
+        <a class="nav-link d-inline text-white" href="alumno.html">Área alumno</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="container section">
+    <div id="welcomeBox" class="mb-4">
+      <!-- Aquí se renderiza "Bienvenido/a <user>" -->
+    </div>
+
+    <div class="row g-4">
+      <!-- FORMULARIO DE INSCRIPCION -->
+      <div class="col-lg-6">
+        <div class="card p-3">
+          <h4>Inscribirse a charlas / talleres</h4>
+
+          <form id="inscripcionForm">
+            <div class="mb-2">
+              <label class="form-label">Seleccioná la charla / taller</label>
+              <select id="charlaSelect" class="form-select" required>
+                <option value="">-- Elegir --</option>
+                <option value="Herramientas de autor para educación|12/03/2026|09:30">Herramientas de autor para educación — 09:30</option>
+                <option value="Creación de microcontenidos|12/03/2026|11:15">Creación de microcontenidos — 11:15 (20 cupos)</option>
+                <option value="Accesibilidad en proyectos web|12/03/2026|14:00">Accesibilidad en proyectos web — 14:00</option>
+                <option value="Automatizaciones con scripts|12/03/2026|15:45">Automatizaciones con scripts — 15:45 (15 cupos)</option>
+              </select>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label">Comentario (opcional)</label>
+              <textarea id="comentario" class="form-control" rows="3"></textarea>
+            </div>
+
+            <button class="btn btn-success" type="submit">Inscribirme</button>
+            <p id="insMsg" class="small mt-2"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- LISTADO DE INSCRIPCIONES -->
+      <div class="col-lg-6">
+        <div class="card p-3">
+          <h4>Mis inscripciones</h4>
+          <div id="listaInscripciones">
+            <!-- Aquí se listan las inscripciones del usuario -->
+          </div>
+
+          <hr>
+          <button id="volverHome" class="btn btn-outline-secondary mt-2">Volver al inicio</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer igual al index -->
+  <footer class="bg-dark text-white mt-5">
+    <div class="container p-4">
+      <div class="row">
+        <div class="col-md-8">
+          <p class="mb-0">Unahur Tic 5 — Trabajo práctico — Alumno: Matías Romero</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <small>Contacto: unahurtic@unahur.edu.ar</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS nativo: gestiona parámetro user + inscripciones (localStorage) -->
+  <script>
+    (function(){
+      // leer el parámetro ?user=...
+      const params = new URLSearchParams(window.location.search);
+      const user = params.get('user');
+
+      const welcomeBox = document.getElementById('welcomeBox');
+      if(!user){
+        // si no llegó usuario, mostrar aviso y enlace al home
+        welcomeBox.innerHTML = '<div class="alert alert-warning">No se detectó usuario. <a href="index.html">Volver al inicio</a></div>';
+      } else {
+        welcomeBox.innerHTML = '<h3>Bienvenido/a ' + escapeHtml(user) + '</h3><p class="text-muted">En esta sección podés inscribirte a charlas o ver tus reservas.</p>';
+      }
+
+      // helper para escapar texto
+      function escapeHtml(s){
+        return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+      }
+
+      // localStorage key por usuario
+      const STORAGE_KEY = 'unahur_inscripciones_' + (user || 'anon');
+
+      // obtener inscripciones
+      function getInscripciones(){
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch(e){ return []; }
+      }
+
+      // guardar inscripciones
+      function saveInscripciones(list){
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      // render lista
+      function renderList(){
+        const list = getInscripciones();
+        const container = document.getElementById('listaInscripciones');
+        if(list.length === 0){
+          container.innerHTML = '<p class="text-muted">No tenés inscripciones aún.</p>';
+          return;
+        }
+        let html = '<ul class="list-group">';
+        list.forEach((it, idx) => {
+          html += '<li class="list-group-item d-flex justify-content-between align-items-start">';
+          html += '<div><strong>' + escapeHtml(it.titulo) + '</strong><br><small class="text-muted">' + escapeHtml(it.fecha) + ' — ' + escapeHtml(it.hora) + '</small>';
+          if(it.comentario) html += '<div class="mt-1 small">"' + escapeHtml(it.comentario) + '"</div>';
+          html += '</div>';
+          html += '<div><button class="btn btn-sm btn-danger" data-idx="' + idx + '">Anular</button></div>';
+          html += '</li>';
+        });
+        html += '</ul>';
+        container.innerHTML = html;
+
+        // attach delete handlers
+        container.querySelectorAll('button[data-idx]').forEach(btn => {
+          btn.addEventListener('click', function(){
+            const idx = +btn.dataset.idx;
+            const arr = getInscripciones();
+            arr.splice(idx, 1);
+            saveInscripciones(arr);
+            renderList();
+          });
+        });
+      }
+
+      // submit form
+      document.getElementById('inscripcionForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        if(!user){
+          alert('No se detectó usuario. Volvé al inicio e ingresá con tu usuario.');
+          return;
+        }
+        const sel = document.getElementById('charlaSelect').value;
+        if(!sel){
+          document.getElementById('insMsg').textContent = 'Elegí una charla.';
+          return;
+        }
+        const comentario = document.getElementById('comentario').value.trim();
+        const parts = sel.split('|'); // título|fecha|hora
+        const item = { titulo: parts[0], fecha: parts[1], hora: parts[2], comentario: comentario };
+        const arr = getInscripciones();
+
+        // evitar duplicados exactos (mismo titulo y hora)
+        const exists = arr.some(x => x.titulo === item.titulo && x.hora === item.hora);
+        if(exists){
+          document.getElementById('insMsg').textContent = 'Ya estás inscripto/a en esa charla.';
+          return;
+        }
+
+        arr.push(item);
+        saveInscripciones(arr);
+        renderList();
+        document.getElementById('insMsg').textContent = 'Inscripción confirmada';
+        document.getElementById('inscripcionForm').reset();
+      });
+
+      document.getElementById('volverHome').addEventListener('click', function(){
+        window.location.href = 'index.html';
+      });
+
+      // inicializar render
+      renderList();
+    })();
+  </script>
+</body>
+</html>
